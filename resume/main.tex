@@ -1,0 +1,124 @@
+%------------------------
+% Resume of Farhan Ali Mirza
+% Layout restyled after a reference resume (centered serif header, ruled section headings)
+%------------------------
+
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[a4paper,left=0.6in,right=0.6in,top=0.45in,bottom=0.4in]{geometry}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{linknavy}{HTML}{1F2D5C}
+\hypersetup{colorlinks=true, urlcolor=linknavy, linkcolor=linknavy}
+\urlstyle{same}
+
+\pagestyle{empty}
+\linespread{0.96}\selectfont
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0pt}
+\setlength{\parindent}{0pt}
+
+% Section headings: bold title case with a thin full-width rule below
+\titleformat{\section}{\vspace{-4pt}\bfseries\large}{}{0em}{}[\vspace{1pt}{\color{black}\titlerule}\vspace{1pt}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+%-------------------------
+% Custom commands
+% Experience / education row: bold left title, italic right dates; italic left subtitle, right detail
+\newcommand{\entry}[4]{%
+  \par\vspace{2pt}%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & \textit{#2} \\
+    \textit{#3} & #4 \\
+  \end{tabular*}\par\vspace{1pt}%
+}
+% Project row: bold name | subtitle on the left, optional right text
+\newcommand{\project}[3]{%
+  \par\vspace{2pt}%
+  \begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} $|$ \textbf{#2} & \textit{#3} \\
+  \end{tabular*}\par\vspace{1pt}%
+}
+\newcommand{\skillline}[2]{\par\vspace{1pt}\textbf{#1:} #2\par}
+\newcommand{\stack}[1]{\par{\small\textit{Stack:} \small #1}\par\vspace{1pt}}
+\newcommand{\bullets}{\begin{itemize}[leftmargin=1.3em, label=\textbullet, itemsep=0.5pt, topsep=1.5pt, parsep=0pt, partopsep=0pt]}
+\newcommand{\bulletsEnd}{\end{itemize}\vspace{-2pt}}
+
+\begin{document}
+
+%----------HEADER-----------------
+\begin{center}
+  {\LARGE\bfseries FARHAN ALI MIRZA}\\[3pt]
+  {\bfseries Applied AI Engineer | LLM Agents | MCP | Full-Stack}\\[3pt]
+  Kolkata, India (Open to remote) $\cdot$ \href{mailto:farhanalimirza2003@gmail.com}{farhanalimirza2003@gmail.com} $\cdot$ \href{https://github.com/FarhanAliMirza}{github.com/FarhanAliMirza}
+\end{center}
+\vspace{-6pt}
+
+%-----------SUMMARY-----------------
+\section{Professional Summary}
+Applied AI Engineer who ships LLM agents in production for news automation at The Bong Voice and built a WhatsApp commerce platform at Kafy. Full-stack developer working in Python and TypeScript across APIs, databases, and agent workflows.
+
+%-----------SKILLS-----------------
+\section{Technical Skills}
+\skillline{LLM \& AI}{Google Gemini API, Anthropic API, Model Context Protocol (MCP), Prompt Engineering, RAG, Hugging Face API, Zod (Structured Outputs)}
+\skillline{Languages}{Python, TypeScript, JavaScript, Java, SQL}
+\skillline{Backend \& Data}{Node.js, Express.js, React.js, Next.js, React Native, Tailwind CSS, REST APIs, GraphQL, PostgreSQL, MongoDB, Prisma ORM, Firebase, OpenTelemetry}
+\skillline{Cloud \& DevOps}{AWS, Docker, Kubernetes, Cloudflare Workers, Git, GitHub, Vercel, Figma, Postman}
+
+%-----------EXPERIENCE-----------------
+\section{Experience}
+\entry{Applied AI Engineer}{Sep 2026 - Present}{The Bong Voice | Kolkata, India}{}
+\stack{Python, Anthropic API, Telegram Bot API, Next.js, Prisma ORM, PostgreSQL, Docker}
+\bullets
+  \item Built an AI bulletin agent that automates daily bulletin creation, cutting manual effort by about 2 hours per day.
+  \item Worked on the West Bengal weather presentation app, a Next.js dashboard that syncs live district weather for broadcast-ready reporting.
+  \item Developing an adaptive AI agent that discovers and curates trending short-form video content and reels.
+\bulletsEnd
+
+\entry{AI \& Full Stack Developer}{Jun 2026 - Sep 2026}{Kafy | Doha, Qatar}{}
+\bullets
+  \item Built an end-to-end WhatsApp platform for communication and order management between sellers and retailers.
+  \item Designed backend workflows for message processing, AI-driven intent handling, conversation routing, and order management.
+  \item Built a CRM with human-in-the-loop workflows, centralized chat and order records, and monitoring for unresolved and failed interactions.
+\bulletsEnd
+
+\entry{Full Stack Developer}{Jan 2024 - Jul 2025}{Indian Carpool | Kolkata, India}{\small\textit{Stack:} \small JavaScript, Firebase, WhatsApp API}
+\bullets
+  \item Built the carpool web platform end to end, including ride listing and booking workflows with real-time updates.
+  \item Integrated Firebase for the database and live data synchronization, and built user authentication and profile management.
+  \item Integrated the WhatsApp API so riders and drivers can message each other directly from the app.
+\bulletsEnd
+
+%-----------PROJECTS-----------------
+\section{Selected Projects}
+\project{Finance MCP}{MCP Server for Agent-Based Expense Tracking}{}
+\stack{Node.js, MCP SDK, Express.js, PostgreSQL, SQLite, Zod, Docker, Railway}
+\bullets
+  \item Upgraded the Telegram expense tracker into an MCP server for AI agents to log expenses and manage budgets and tags in INR.
+  \item Left request interpretation to the agent, while the server records expenses in SQLite and calculates spending, budget, and pace totals.
+  \item Hosted it on Railway with Clerk sign-in, one PostgreSQL ledger per account, and separate API keys for agents.
+\bulletsEnd
+
+\project{PA Signage}{Cloud-Hosted Signage and PA Platform}{}
+\stack{TypeScript, Fastify, Socket.io, BullMQ, Redis, PostgreSQL, Prisma ORM, React Native, Expo, Zod, Docker, Railway}
+\bullets
+  \item Built a Fastify API, a React Native admin app for iOS, Android, and desktop browsers, and an Android TV display app.
+  \item Added 6-digit TV pairing, Socket.io playback, pushes to a device, a group, or all TVs, and BullMQ schedules.
+  \item Supported text, image, video, audio, and text-to-speech content, urgent break-ins, and admin and operator roles.
+\bulletsEnd
+
+%-----------EDUCATION-----------------
+\section{Education}
+\entry{B.Tech, Computer Science and Engineering}{Jul 2021 - Aug 2025}{University of Engineering and Management, Kolkata}{GPA: 8.21}
+
+%-----------ACHIEVEMENTS-----------------
+\section{Achievements \& Certifications}
+\par\vspace{1pt}\textbf{Award:} Best Student Contribution Award, 2025, UEM Kolkata.\par
+\par\vspace{1.5pt}\textbf{Leadership:} Lead Developer at Ecstasia (Oct 2023 - Aug 2025); Organizer at Ureckathon (Jan 2024 - Mar 2024) and Diversion'25 (Sep 2023 - Feb 2025).\par
+\par\vspace{1.5pt}\textbf{Certifications:} Fundamentals of Generative AI (Cognizant); GenAI 101 (Pieces for Developers); Python Zero to Hero Bootcamp (Udemy).\par
+
+\end{document}
