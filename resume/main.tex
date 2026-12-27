@@ -5,7 +5,7 @@
 
 \documentclass[a4paper,10pt]{article}
 
-\usepackage[a4paper,left=0.6in,right=0.6in,top=0.45in,bottom=0.4in]{geometry}
+\usepackage[a4paper,left=0.55in,right=0.55in,top=0.35in,bottom=0.35in]{geometry}
 \usepackage{titlesec}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -16,7 +16,7 @@
 \urlstyle{same}
 
 \pagestyle{empty}
-\linespread{0.96}\selectfont
+\linespread{0.90}\selectfont
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0pt}
@@ -24,7 +24,7 @@
 
 % Section headings: bold title case with a thin full-width rule below
 \titleformat{\section}{\vspace{-4pt}\bfseries\large}{}{0em}{}[\vspace{1pt}{\color{black}\titlerule}\vspace{1pt}]
-\titlespacing*{\section}{0pt}{6pt}{4pt}
+\titlespacing*{\section}{0pt}{3pt}{2pt}
 
 %-------------------------
 % Custom commands
@@ -55,6 +55,8 @@
   {\LARGE\bfseries FARHAN ALI MIRZA}\\[3pt]
   {\bfseries Applied AI Engineer | LLM Agents | MCP | Full-Stack}\\[3pt]
   Kolkata, India (Open to remote) $\cdot$ \href{mailto:farhanalimirza2003@gmail.com}{farhanalimirza2003@gmail.com} $\cdot$ \href{https://github.com/FarhanAliMirza}{github.com/FarhanAliMirza}
+  % LinkedIn: add your profile URL here, e.g. $\cdot$ \href{https://www.linkedin.com/in/your-handle}{linkedin.com/in/your-handle}
+  % Portfolio: your portfolio repos are private on GitHub; add a public portfolio URL here if you have one.
 \end{center}
 \vspace{-6pt}
 
@@ -80,8 +82,10 @@ Applied AI Engineer who ships LLM agents in production for news automation at Th
   \item Built PA Signage, production infrastructure separate from the news products, with a phone app, an Android TV display app, and a web dashboard on a Fastify, Socket.io, BullMQ, and Redis backend.
   \item Added 6-digit TV pairing, real-time playback pushes to a device, a group, or all TVs, and scheduled playback, with text, image, video, audio, and text-to-speech content, urgent break-ins, and admin and operator roles.
 \bulletsEnd
+% PA Signage repo is private: github.com/FarhanAliMirza/pa-signage.
 
 \entry{AI \& Full Stack Developer}{Jun 2026 - Sep 2026}{Kafy | Doha, Qatar}{}
+% Stack: TODO add the Kafy tech stack (not recorded in the resume or on GitHub).
 \bullets
   \item Built an end-to-end WhatsApp platform for communication and order management between sellers and retailers.
   \item Designed backend workflows for message processing, AI-driven intent handling, conversation routing, and order management.
@@ -97,14 +101,26 @@ Applied AI Engineer who ships LLM agents in production for news automation at Th
 \bulletsEnd
 
 %-----------PROJECTS-----------------
-\section{Selected Project}
+\section{Selected Projects}
 \project{Finance MCP}{MCP Server for Agent-Based Expense Tracking}{}
+% Upgraded from the Telegram expense tracker (Finance Bot, public repo: github.com/FarhanAliMirza/finance-bot).
+% Repo is private: github.com/FarhanAliMirza/finance-mcp. Add the link if you make it public.
 \stack{Node.js, MCP SDK, Express.js, PostgreSQL, SQLite, Zod, Docker, Railway}
 \bullets
   \item Upgraded the Telegram expense tracker into an MCP server for AI agents to log expenses and manage budgets and tags in INR.
   \item Left request interpretation to the agent, while the server records expenses in SQLite and calculates spending, budget, and pace totals.
   \item Hosted it on Railway with Clerk sign-in, one PostgreSQL ledger per account, and separate API keys for agents.
 \bulletsEnd
+
+\project{AI Voice Interview Bot}{Browser Voice \& Text AI Interviewer}{\href{https://100x-assignment-seven.vercel.app}{Live Demo}}
+% Repo is private: github.com/FarhanAliMirza/100x-assignment.
+\stack{Next.js, TypeScript, Tailwind CSS, Gemini Live API}
+\bullets
+  \item Built a browser voice and text interview bot grounded in my profile so visitors can interview an AI version of me live.
+  \item Minted short-lived, single-use server tokens so the permanent Gemini API key never reaches the browser, with origin validation and admission guards.
+  \item Captured 16 kHz PCM16 mono mic audio in an AudioWorklet, played 24 kHz voice with interruption, mute, and reset handling, and showed a live transcript with text-mode fallback.
+\bulletsEnd
+
 
 %-----------EDUCATION-----------------
 \section{Education}
